@@ -1,0 +1,76 @@
+{
+  "name": "workspace-stats",
+  "displayName": "Workspace Statistics",
+  "description": "Generate a report about files, lines, and extensions in the current workspace.",
+  "version": "1.0.0",
+  "publisher": "vscode",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:workspaceStats.generateReport",
+    "onCommand:workspaceStats.copyLastReport"
+  ],
+  "main": "./out/extension",
+  "capabilities": {
+    "virtualWorkspaces": true,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "workspaceStats.generateReport",
+        "title": "Generate Workspace Statistics Report",
+        "category": "Workspace"
+      },
+      {
+        "command": "workspaceStats.copyLastReport",
+        "title": "Copy Last Statistics Report",
+        "category": "Workspace",
+        "enablement": "workspaceStats.hasReport"
+      }
+    ],
+    "configuration": {
+      "title": "Workspace Statistics",
+      "properties": {
+        "workspaceStats.maxFiles": {
+          "type": "number",
+          "default": 5000,
+          "minimum": 1,
+          "description": "Maximum number of workspace files to include in a report."
+        },
+        "workspaceStats.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/.git/**",
+            "**/node_modules/**",
+            "**/out/**",
+            "**/dist/**"
+          ],
+          "description": "Glob patterns to exclude from reports."
+        },
+        "workspaceStats.includeBinaryFiles": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include binary files in size totals. Binary files never contribute to line totals."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node ../../node_modules/typescript/bin/tsc -p ./tsconfig.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/microsoft/vscode.git"
+  }
+}
